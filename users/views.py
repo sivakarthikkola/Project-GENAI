@@ -115,7 +115,7 @@ def encode_plantuml_base64(data):
 
 def generate_diagram_code(prompt):
     try:
-        model = genai.GenerativeModel("gemini-2.0-flash")
+        model = genai.GenerativeModel("gemini-2.5-flash")
         system_prompt = (
             "You are a PlantUML diagram generator.\n"
             "Return ONLY PlantUML code enclosed with @startuml and @enduml.\n"
@@ -142,7 +142,7 @@ def generate_diagram_code(prompt):
 def generate_code_from_diagram(prompt):
     """Takes a PlantUML diagram or diagram description and generates source code."""
     try:
-        model = genai.GenerativeModel("gemini-2.0-flash")
+        model = genai.GenerativeModel("gemini-2.5-flash")
         system_prompt = (
             "You are a code generator that reads UML diagrams or PlantUML code.\n"
             "Given the following PlantUML diagram code or diagram description, "
