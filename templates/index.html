@@ -1,0 +1,250 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .hero {
+        text-align: center;
+        padding: var(--space-3xl) 0 var(--space-2xl);
+        animation: fadeInUp 0.6s var(--ease) both;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        padding: 0.4rem 1.2rem;
+        background: var(--primary-glow);
+        color: var(--primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-radius: var(--radius-full);
+        margin-bottom: var(--space-xl);
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        line-height: 1.2;
+        margin-bottom: var(--space-lg);
+    }
+
+    .hero h1 .gradient-text {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto var(--space-2xl);
+        line-height: 1.7;
+    }
+
+    .hero-cta {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-md);
+        flex-wrap: wrap;
+    }
+
+    .hero-cta .btn {
+        padding: 0.85rem 2.25rem;
+        font-size: 1rem;
+    }
+
+    /* Features */
+    .section-title {
+        text-align: center;
+        margin-bottom: var(--space-2xl);
+    }
+
+    .section-title h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+    }
+
+    .section-title p {
+        color: var(--text-muted);
+        font-size: 1rem;
+        margin-top: 0.3rem;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--space-lg);
+        margin-bottom: var(--space-3xl);
+    }
+
+    .feature-card {
+        background: var(--bg-card);
+        padding: var(--space-2xl);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s var(--ease);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: var(--space-lg);
+    }
+
+    .feature-icon.purple {
+        background: var(--primary-glow);
+    }
+
+    .feature-icon.blue {
+        background: rgba(6, 182, 212, 0.1);
+    }
+
+    .feature-icon.orange {
+        background: rgba(249, 115, 22, 0.1);
+    }
+
+    .feature-card h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    /* Steps */
+    .steps-section {
+        margin-bottom: var(--space-3xl);
+    }
+
+    .steps-row {
+        display: flex;
+        gap: var(--space-xl);
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .step {
+        flex: 1;
+        min-width: 220px;
+        max-width: 300px;
+        text-align: center;
+    }
+
+    .step-number {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #fff;
+        font-weight: 700;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto var(--space-md);
+    }
+
+    .step h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+    }
+
+    .step p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+        }
+
+        .hero-cta .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="hero">
+    <div class="hero-badge">✨ AI-Powered Documentation Tool</div>
+    <h1>Transform Code into<br><span class="gradient-text">Diagrams & Back</span></h1>
+    <p class="hero-subtitle">
+        Generate UML diagrams from source code or convert diagram descriptions into
+        clean, well-structured source code — instantly.
+    </p>
+    <div class="hero-cta">
+        <a href="{% url 'UserLoginCheck' %}" class="btn btn-primary">Get Started →</a>
+        <a href="{% url 'register' %}" class="btn btn-outline">Create Account</a>
+    </div>
+</div>
+
+<div class="section-title">
+    <h2>Powerful Capabilities</h2>
+    <p>Two AI transformations in one platform</p>
+</div>
+
+<div class="features-grid">
+    <div class="feature-card animate-in">
+        <div class="feature-icon purple">📊</div>
+        <h3>Code → Diagram</h3>
+        <p>Describe your system or upload source code — AI generates accurate PlantUML diagrams with rendered visual
+            output.</p>
+    </div>
+    <div class="feature-card animate-in">
+        <div class="feature-icon blue">💻</div>
+        <h3>Diagram → Code</h3>
+        <p>Paste PlantUML code or describe a UML diagram, and get well-structured source code with docstrings and type
+            hints.</p>
+    </div>
+    <div class="feature-card animate-in">
+        <div class="feature-icon orange">⚡</div>
+        <h3>Instant Results</h3>
+        <p>Upload a file or type a description — get rendered diagrams and production-ready code in seconds.</p>
+    </div>
+</div>
+
+<div class="steps-section">
+    <div class="section-title">
+        <h2>How It Works</h2>
+        <p>Three simple steps to transform your code</p>
+    </div>
+    <div class="steps-row">
+        <div class="step animate-in">
+            <div class="step-number">1</div>
+            <h4>Describe or Upload</h4>
+            <p>Enter a text description or upload your source code / PlantUML file.</p>
+        </div>
+        <div class="step animate-in">
+            <div class="step-number">2</div>
+            <h4>AI Processes</h4>
+            <p>Our AI analyzes your input and generates the transformation.</p>
+        </div>
+        <div class="step animate-in">
+            <div class="step-number">3</div>
+            <h4>View & Export</h4>
+            <p>See the results instantly — copy code or download rendered diagrams.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

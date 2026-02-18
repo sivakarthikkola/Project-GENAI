@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .auth-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: var(--space-2xl) 0;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 440px;
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border);
+        padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
+        animation: fadeInUp 0.5s var(--ease) both;
+    }
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: var(--space-xl);
+    }
+
+    .auth-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: var(--radius-md);
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        margin: 0 auto var(--space-md);
+    }
+
+    .auth-header h2 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .auth-header p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    .field-group {
+        margin-bottom: 0.75rem;
+    }
+
+    .field-group label {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+    }
+
+    .auth-card button[type="submit"] {
+        width: 100%;
+        padding: 0.85rem;
+        margin-top: 0.25rem;
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: var(--space-lg);
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    .auth-footer a {
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+
+    .msg-error {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.85rem;
+        margin-bottom: var(--space-md);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .msg-success {
+        background: #ecfdf5;
+        color: #059669;
+        border: 1px solid #a7f3d0;
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.85rem;
+        margin-bottom: var(--space-md);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">🔐</div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to your account</p>
+        </div>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="{% if message.tags == 'success' %}msg-success{% else %}msg-error{% endif %}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="post" action="{% url 'UserLoginCheck' %}">
+            {% csrf_token %}
+            <div class="field-group">
+                <label>Login ID</label>
+                <input type="text" name="loginid" placeholder="Enter your login ID" required>
+            </div>
+            <div class="field-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit">Sign In →</button>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account? <a href="{% url 'register' %}">Register</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

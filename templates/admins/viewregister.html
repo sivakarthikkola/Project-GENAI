@@ -1,0 +1,234 @@
+{% extends 'admins/Adminbase.html' %}
+{% block page_title %}Manage Users{% endblock %}
+
+{% block content %}
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        animation: fadeInUp 0.4s var(--ease) both;
+    }
+
+    .page-header h1 {
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    .user-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.35rem 0.85rem;
+        background: var(--primary-glow);
+        color: var(--primary);
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .table-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        animation: fadeInUp 0.5s var(--ease) both;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    thead {
+        background: var(--bg-body);
+        border-bottom: 1px solid var(--border);
+    }
+
+    th {
+        text-align: left;
+        padding: 0.85rem 1.25rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+    }
+
+    td {
+        padding: 0.85rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+    }
+
+    tbody tr {
+        transition: background 0.15s var(--ease);
+    }
+
+    tbody tr:hover {
+        background: var(--bg-body);
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .status-activated {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+    .status-waiting {
+        background: #fffbeb;
+        color: #d97706;
+    }
+
+    .status-deactivated {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+    .action-btns {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        padding: 0.35rem 0.75rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        font-family: inherit;
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        transition: all 0.2s var(--ease);
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .btn-activate {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+    .btn-activate:hover {
+        background: #d1fae5;
+        box-shadow: 0 2px 6px rgba(5, 150, 105, 0.15);
+    }
+
+    .btn-deactivate {
+        background: #fffbeb;
+        color: #d97706;
+    }
+
+    .btn-deactivate:hover {
+        background: #fef3c7;
+        box-shadow: 0 2px 6px rgba(217, 119, 6, 0.15);
+    }
+
+    .btn-delete {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+    .btn-delete:hover {
+        background: #fee2e2;
+        box-shadow: 0 2px 6px rgba(220, 38, 38, 0.15);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: var(--text-muted);
+    }
+
+    .empty-state .empty-icon {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .empty-state p {
+        font-size: 0.95rem;
+    }
+</style>
+
+<div class="page-header">
+    <h1>👥 Registered Users</h1>
+    <span class="user-count">Total: {{ data|length }}</span>
+</div>
+
+<div class="table-card">
+    {% if data %}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Login ID</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Locality</th>
+                    <th>State</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in data %}
+                <tr>
+                    <td><strong>{{ user.name }}</strong></td>
+                    <td>{{ user.loginid }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.mobile }}</td>
+                    <td>{{ user.locality }}</td>
+                    <td>{{ user.state }}</td>
+                    <td>
+                        <span class="status-badge
+                            {% if user.status == 'activated' %}status-activated
+                            {% elif user.status == 'waiting' %}status-waiting
+                            {% else %}status-deactivated{% endif %}">
+                            {{ user.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-btns">
+                            <a href="/Activate/{{ user.id }}" class="action-btn btn-activate">Activate</a>
+                            <a href="/Deactivate/{{ user.id }}" class="action-btn btn-deactivate">Deactivate</a>
+                            <a href="/Delete/{{ user.id }}" class="action-btn btn-delete">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <p>No registered users found.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .auth-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: var(--space-2xl) 0;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 440px;
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border);
+        padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
+        animation: fadeInUp 0.5s var(--ease) both;
+    }
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: var(--space-xl);
+    }
+
+    .auth-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: var(--radius-md);
+        background: linear-gradient(135deg, #f59e0b, #ef4444);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        margin: 0 auto var(--space-md);
+    }
+
+    .auth-header h2 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .auth-header p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    .admin-tag {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+        border-radius: 4px;
+        margin-top: 0.5rem;
+    }
+
+    .auth-card button[type="submit"] {
+        width: 100%;
+        padding: 0.85rem;
+        background: linear-gradient(135deg, #f59e0b, #ef4444);
+        box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+    }
+
+    .auth-card button[type="submit"]:hover {
+        box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+    }
+
+    .msg-error {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.9rem;
+        margin-bottom: var(--space-lg);
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">🛡️</div>
+            <h2>Admin Login</h2>
+            <p>Access the administration panel</p>
+            <span class="admin-tag">Restricted Access</span>
+        </div>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="msg-error">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="post" action="{% url 'AdminLoginCheck' %}">
+            {% csrf_token %}
+            <label>Admin ID</label>
+            <input type="text" name="loginid" placeholder="Enter admin ID" required>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter admin password" required>
+            <button type="submit">Sign In as Admin →</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

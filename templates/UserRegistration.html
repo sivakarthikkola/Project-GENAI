@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  .auth-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-2xl) 0;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
+    animation: fadeInUp 0.5s var(--ease) both;
+  }
+
+  .auth-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  .auth-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin: 0 auto var(--space-md);
+  }
+
+  .auth-header h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .auth-header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .auth-card button[type="submit"] {
+    width: 100%;
+    padding: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .auth-footer {
+    text-align: center;
+    margin-top: var(--space-lg);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .auth-footer a {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .auth-footer a:hover {
+    text-decoration: underline;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--space-md);
+  }
+
+  .form-grid .full-width {
+    grid-column: 1 / -1;
+  }
+
+  .field-group {
+    margin-bottom: 0.3rem;
+  }
+
+  .field-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .field-error {
+    color: #dc2626;
+    font-size: 0.78rem;
+    margin-top: 0.2rem;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .field-error::before {
+    content: '⚠';
+  }
+
+  .msg-error {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .msg-success {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .password-hints {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.8rem;
+    margin-top: 0.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .password-hints p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 0.15rem 0;
+  }
+
+  @media (max-width: 480px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-icon">✏️</div>
+      <h2>Create Account</h2>
+      <p>Join GenAI Diagrams to start generating</p>
+    </div>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="{% if message.tags == 'success' %}msg-success{% else %}msg-error{% endif %}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+
+    <form method="post" action="{% url 'register' %}" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="field-group">
+          <label>Full Name</label>
+          {{ form.name }}
+          {% if form.name.errors %}
+          {% for error in form.name.errors %}
+          <div class="field-error">{{ error }}</div>
+          {% endfor %}
+          {% endif %}
+        </div>
+        <div class="field-group">
+          <label>Login ID</label>
+          {{ form.loginid }}
+          {% if form.loginid.errors %}
+          {% for error in form.loginid.errors %}
+          <div class="field-error">{{ error }}</div>
+          {% endfor %}
+          {% endif %}
+        </div>
+        <div class="field-group">
+          <label>Email Address</label>
+          {{ form.email }}
+          {% if form.email.errors %}
+          {% for error in form.email.errors %}
+          <div class="field-error">{{ error }}</div>
+          {% endfor %}
+          {% endif %}
+        </div>
+        <div class="field-group">
+          <label>Phone Number</label>
+          {{ form.mobile }}
+          {% if form.mobile.errors %}
+          {% for error in form.mobile.errors %}
+          <div class="field-error">{{ error }}</div>
+          {% endfor %}
+          {% endif %}
+        </div>
+        <div class="field-group full-width">
+          <label>Password</label>
+          {{ form.password }}
+          {% if form.password.errors %}
+          {% for error in form.password.errors %}
+          <div class="field-error">{{ error }}</div>
+          {% endfor %}
+          {% else %}
+          <div class="password-hints">
+            <p>• At least 8 characters</p>
+            <p>• One uppercase letter (A-Z)</p>
+            <p>• One lowercase letter (a-z)</p>
+            <p>• One digit (0-9)</p>
+          </div>
+          {% endif %}
+        </div>
+        <div class="field-group">
+          <label>Locality</label>
+          {{ form.locality }}
+          {% if form.locality.errors %}
+          {% for error in form.locality.errors %}
+          <div class="field-error">{{ error }}</div>
+          {% endfor %}
+          {% endif %}
+        </div>
+        <div class="field-group">
+          <label>State</label>
+          {{ form.state }}
+          {% if form.state.errors %}
+          {% for error in form.state.errors %}
+          <div class="field-error">{{ error }}</div>
+          {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+      <button type="submit">Create Account →</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="{% url 'UserLoginCheck' %}">Sign In</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
